@@ -3,19 +3,150 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f4f5f0;--ink:#17231d;--muted:#78817a;--line:#e4e8e0;--green:#b8ef68;--deep:#13251c;--panel:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:225px 1fr}.sidebar{background:var(--deep);color:white;padding:28px 18px;display:flex;flex-direction:column}.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:800;padding:0 10px 38px}.brandmark{width:31px;height:31px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:var(--deep)}.navlabel{padding:0 11px;color:#829187;font:10px 'DM Mono';letter-spacing:1.5px;margin-bottom:10px}.nav a{display:block;color:#b4c0b7;text-decoration:none;padding:12px;border-radius:9px;font-size:13px}.nav a.active{background:#263a2e;color:var(--green)}.foot{margin-top:auto;padding:16px 10px 4px;color:#95a298;font-size:11px;line-height:1.6;border-top:1px solid #304137}.main{padding:32px 42px 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;font-size:12px;color:var(--muted)}.top b{color:var(--ink)}.status{display:flex;align-items:center;gap:8px;font-size:11px;color:#53634f}.dot{width:7px;height:7px;background:#8ecf49;border-radius:50%}.headline{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.eyebrow{font:10px 'DM Mono';letter-spacing:1.4px;text-transform:uppercase;color:#738078}.headline h1{font-size:34px;letter-spacing:-1.4px;margin:7px 0 5px}.headline p{margin:0;color:var(--muted);font-size:13px}.date{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.sectionhead h2{font-size:15px;margin:0}.subtle{font-size:11px;color:var(--muted)}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}select{font:11px 'DM Sans';border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:white;color:var(--ink)}.match{display:grid;grid-template-columns:minmax(110px,1fr) auto minmax(110px,1fr) 130px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;gap:9px}.team{font-size:11px;font-weight:600}.team.right{text-align:right}.score{text-align:center;font:10px 'DM Mono';color:#6c776e}.score strong{display:block;font:700 11px 'DM Sans';color:var(--ink);margin-bottom:3px}.pick{text-align:right;border-left:1px solid var(--line);padding-left:10px}.pick small{display:block;font:9px 'DM Mono';color:#889188;text-transform:uppercase}.pick b{font-size:11px}.green{color:#558334}.tag{display:inline-flex;background:#e9f4dc;color:#587d34;border-radius:20px;padding:5px 8px;font:9px 'DM Mono'}.hero{background:var(--deep);color:white;border-radius:13px;padding:22px;position:relative;overflow:hidden}.hero:after{content:'✳';position:absolute;color:#22392b;font-size:142px;right:-8px;bottom:-40px}.hero h3{margin:10px 0 8px;font-size:20px;letter-spacing:-.6px;position:relative;z-index:1}.hero p{color:#b5c2b9;font-size:12px;line-height:1.7;margin:0 0 19px;position:relative;z-index:1}.cta{display:inline-block;background:var(--green);border-radius:7px;padding:10px 12px;color:#20321e;font-weight:700;font-size:11px;text-decoration:none;position:relative;z-index:1}.insight{margin-top:15px}.insight p{font-size:11px;color:#67736a;line-height:1.75;margin:0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eff1ed;font-size:11px}.row:last-child{border:0}.kick{font:9px 'DM Mono';background:#eaf4df;color:#4f792e;border-radius:5px;padding:5px 7px;white-space:nowrap}.empty{text-align:center;padding:38px 14px;background:#f7f8f5;border-radius:10px}.disclaimer{margin-top:18px;color:#8b948c;font-size:10px;line-height:1.6}.source{color:#638a3e}.error{background:#fff4e9;color:#895d27;padding:12px;border-radius:8px;font-size:11px;display:none}.results{max-height:800px;overflow:auto;padding-right:3px}.count{font:10px 'DM Mono';color:#758078}
-@media(max-width:850px){.app{grid-template-columns:180px 1fr}.main{padding:25px}.grid{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hero{grid-column:1/-1}}@media(max-width:600px){.app{display:block}.sidebar{display:none}.main{padding:18px 14px 30px}.top{margin-bottom:27px}.headline{align-items:start;gap:12px}.headline h1{font-size:27px}.headline p{line-height:1.5}.date{font-size:10px;padding:9px;white-space:nowrap}.sidecol{display:block}.hero{margin-bottom:13px}.match{grid-template-columns:1fr auto 1fr;padding:11px 8px;gap:5px}.team{font-size:10px}.pick{grid-column:1/-1;display:flex;justify-content:center;gap:8px;border:0;border-top:1px solid var(--line);padding:8px 0 0;margin-top:2px}.pick small{display:inline}.pick b{font-size:10px}.card{padding:15px}}
+.daily{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--deep);color:white;border-radius:13px;padding:20px 22px;margin:0 0 18px}.daily .eyebrow{color:#a8d874}.daily h2{font-size:20px;margin:8px 0}.daily p{color:#c0c9c1;font-size:11px;line-height:1.6;margin:0;max-width:720px}.daily-pill{flex:none;border-radius:8px;background:var(--green);color:#20321e;padding:10px 12px;font:700 11px 'DM Mono';text-align:center}.daily.no-bet{background:#26352d}.daily.no-bet .daily-pill{background:#34483a;color:#d4e0d6}@media(max-width:850px){.app{grid-template-columns:180px 1fr}.main{padding:25px}.grid{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hero{grid-column:1/-1}}@media(max-width:600px){.app{display:block}.sidebar{display:none}.main{padding:18px 14px 30px}.top{margin-bottom:27px}.headline{align-items:start;gap:12px}.headline h1{font-size:27px}.headline p{line-height:1.5}.date{font-size:10px;padding:9px;white-space:nowrap}.sidecol{display:block}.hero{margin-bottom:13px}.match{grid-template-columns:1fr auto 1fr;padding:11px 8px;gap:5px}.team{font-size:10px}.pick{grid-column:1/-1;display:flex;justify-content:center;gap:8px;border:0;border-top:1px solid var(--line);padding:8px 0 0;margin-top:2px}.pick small{display:inline}.pick b{font-size:10px}.card{padding:15px}}
 </style></head><body><div class="app"><aside class="sidebar"><div class="brand"><span class="brandmark">T</span>touchline</div><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#matches">◫ &nbsp; All matches</a><a href="#model">⌁ &nbsp; Model notes</a></nav><div class="foot">Football, with more context.<br>Updates every six hours.<br>Coverage depends on data plan.</div></aside>
 <main class="main"><div class="top"><div>Workspace &nbsp;/&nbsp; <b>Football</b></div><div class="status"><span class="dot"></span><span id="updated">Loading latest update…</span></div></div><header class="headline"><div><div class="eyebrow" id="todayLabel">MATCHDAY BRIEFING</div><h1>Football briefing</h1><p id="intro">Matches from the competitions available to your data feed.</p></div><div class="date" id="todayDate">Today</div></header>
+<section class="daily no-bet" id="dailyBestPick" aria-live="polite">
+  <div><div class="eyebrow">BEST MODEL PICK · TODAY</div><h2 id="dailyPickTitle">Checking today's fixtures…</h2><p id="dailyPickDetail">Comparing recent results and the match goal model.</p></div>
+  <div class="daily-pill" id="dailyPickConfidence">—</div>
+</section>
 <div class="grid"><section class="card" id="matches"><div class="sectionhead"><h2>Fixtures & results</h2><span class="count" id="count">Loading…</span></div><div id="error" class="error"></div><div class="controls"><select id="competitionFilter" aria-label="Filter by competition"><option value="all">All competitions</option></select><select id="rangeFilter" aria-label="Filter by date"><option value="today">Today</option><option value="week">Next 7 days</option><option value="all" selected>All matches in feed</option></select></div><div class="results" id="matchList"><div class="empty">Loading matches…</div></div><p class="disclaimer">Predictions are estimates from recent match scores, not betting advice. Scores and fixtures supplied by football-data.org; free plan scores may be delayed. Times are shown in your browser’s local timezone.</p></section>
-<aside class="sidecol"><div class="hero"><div class="eyebrow" style="color:#a8d874">NEXT FIXTURE</div><h3 id="nextTitle">Checking schedule…</h3><p id="nextMeta">The schedule refreshes automatically.</p><a class="cta" href="https://www.football-data.org/coverage" target="_blank" rel="noreferrer">View data coverage&nbsp; →</a></div><div class="card insight" id="model"><div class="sectionhead"><h2>Model notes</h2><span class="tag">GOALS MODEL</span></div><p>Win, draw and loss chances use each team’s recent goals scored and conceded in the same competition. A Poisson distribution turns estimated goals into probabilities. It is a simple baseline, not a guarantee. The competitions shown depend on your data plan.</p><div style="margin-top:14px"><div class="row"><strong>Competitions in feed</strong><span class="kick" id="compCount">—</span></div><div class="row"><strong>Matches in snapshot</strong><span class="kick" id="matchCount">—</span></div></div></div></aside></div><p class="disclaimer">Data: <a class="source" href="https://www.football-data.org/" target="_blank" rel="noreferrer">football-data.org</a>. The free tier covers 12 selected competitions, not every football league worldwide. <span id="coverage"></span></p></main></div>
+<aside class="sidecol"><div class="hero"><div class="eyebrow" style="color:#a8d874">NEXT FIXTURE</div><h3 id="nextTitle">Checking schedule…</h3><p id="nextMeta">The schedule refreshes automatically.</p><a class="cta" href="https://www.football-data.org/coverage" target="_blank" rel="noreferrer">View data coverage&nbsp; →</a></div><div class="card insight" id="model"><div class="sectionhead"><h2>Model notes</h2><span class="tag">FORM + ELO</span></div><p>Match estimates blend a recent-form Poisson goal model with a competition-specific Elo rating. A daily pick is shown only when both models agree, each team has at least five completed matches, the top estimate is at least 60%, and it leads the next outcome by at least 8 percentage points. No odds are available, so the model cannot assess bookmaker value. Estimates are not calibrated and are not guarantees.</p><div style="margin-top:14px"><div class="row"><strong>Competitions in feed</strong><span class="kick" id="compCount">—</span></div><div class="row"><strong>Matches in snapshot</strong><span class="kick" id="matchCount">—</span></div></div></div></aside></div><p class="disclaimer">Data: <a class="source" href="https://www.football-data.org/" target="_blank" rel="noreferrer">football-data.org</a>. The free tier covers 12 selected competitions, not every football league worldwide. <span id="coverage"></span></p></main></div>
 <script>
-const fmtDate=(v,opts={weekday:'short',day:'numeric',month:'short'})=>new Intl.DateTimeFormat(undefined,opts).format(new Date(v));
-const fmtTime=v=>new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(new Date(v));
-const localDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const factor=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
-function estimate(match,history){const historyInComp=history.filter(m=>m.competition.code===match.competition.code);const source=historyInComp.length>=4?historyInComp:history;const recent=source.filter(m=>m.status==='FINISHED'&&Number.isFinite(m.score?.fullTime?.home)&&Number.isFinite(m.score?.fullTime?.away));function avg(id,field){const games=recent.filter(m=>m.homeTeam.id===id||m.awayTeam.id===id).slice(-8);if(!games.length)return field==='for'?1.35:1.2;let total=0;for(const g of games){const isHome=g.homeTeam.id===id;total+=g.score.fullTime[isHome?(field==='for'?'home':'away'):(field==='for'?'away':'home')]}return total/games.length}const lh=(avg(match.homeTeam.id,'for')+avg(match.awayTeam.id,'against'))/2+.12,la=(avg(match.awayTeam.id,'for')+avg(match.homeTeam.id,'against'))/2;const pois=l=>Array.from({length:9},(_,k)=>Math.exp(-l)*Math.pow(l,k)/factor(k));const ph=pois(lh),pa=pois(la);let h=0,d=0,a=0;ph.forEach((x,i)=>pa.forEach((y,j)=>{if(i>j)h+=x*y;else if(i===j)d+=x*y;else a+=x*y}));const best=[['Home win',h],['Draw',d],['Away win',a]].sort((x,y)=>y[1]-x[1])[0];return{label:best[0],pct:Math.round(best[1]*100),goals:`${lh.toFixed(1)}–${la.toFixed(1)}`}}
+const fmtDate=(v,opts={weekday:"short",day:"numeric",month:"short"})=>new Intl.DateTimeFormat(undefined,opts).format(new Date(v));
+const fmtTime=v=>new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit"}).format(new Date(v));
+const localDay=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function poisson(lambda){const values=[];let total=0;for(let k=0;k<=10;k++){let factorial=1;for(let i=2;i<=k;i++)factorial*=i;const p=Math.exp(-lambda)*Math.pow(lambda,k)/factorial;values.push(p);total+=p}return values.map(p=>p/total)}
+function outcome(prob){return [{label:"Home win",prob:prob.home},{label:"Draw",prob:prob.draw},{label:"Away win",prob:prob.away}].sort((a,b)=>b.prob-a.prob)}
+function buildContext(match,matches){
+  const history=matches.filter(m=>m.competition.code===match.competition.code&&m.status==="FINISHED"&&new Date(m.utcDate)<new Date(match.utcDate)&&Number.isFinite(m.score?.fullTime?.home)&&Number.isFinite(m.score?.fullTime?.away)).sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
+  if(history.length<10)return null;
+  const hAvg=history.reduce((s,m)=>s+m.score.fullTime.home,0)/history.length;
+  const aAvg=history.reduce((s,m)=>s+m.score.fullTime.away,0)/history.length;
+  const drawRate=history.filter(m=>m.score.fullTime.home===m.score.fullTime.away).length/history.length;
+  const ratings=new Map(),played=new Map();
+  const rating=id=>ratings.has(id)?ratings.get(id):1500;
+  for(const m of history){
+    const h=m.homeTeam.id,a=m.awayTeam.id,hr=rating(h),ar=rating(a);
+    const expected=1/(1+Math.pow(10,(ar-hr-55)/400));
+    const actual=m.score.fullTime.home>m.score.fullTime.away?1:m.score.fullTime.home===m.score.fullTime.away?.5:0;
+    const margin=Math.abs(m.score.fullTime.home-m.score.fullTime.away);
+    const k=20*(1+Math.min(.8,Math.log1p(margin)*.16));
+    const change=k*(actual-expected);
+    ratings.set(h,hr+change);ratings.set(a,ar-change);
+    played.set(h,(played.get(h)||0)+1);played.set(a,(played.get(a)||0)+1);
+  }
+  return{history,hAvg,aAvg,drawRate,ratings,played};
+}
+function estimate(match,context){
+  if(!context)return null;
+  const h=match.homeTeam.id,a=match.awayTeam.id;
+  const homeHistory=context.history.filter(m=>m.homeTeam.id===h||m.awayTeam.id===h).slice(-8);
+  const awayHistory=context.history.filter(m=>m.homeTeam.id===a||m.awayTeam.id===a).slice(-8);
+  const average=(games,teamId,venue,side,prior)=>{
+    let selected=games.filter(m=>venue==="any"||((m.homeTeam.id===teamId)=== (venue==="home")));
+    if(selected.length<3)selected=games;
+    if(!selected.length)return prior;
+    let weighted=0,weightTotal=0;
+    selected.forEach((m,index)=>{
+      const isHome=m.homeTeam.id===teamId;
+      const scored=side==="for"?m.score.fullTime[isHome?"home":"away"]:m.score.fullTime[isHome?"away":"home"];
+      const weight=index+1;weighted+=scored*weight;weightTotal+=weight;
+    });
+    return(weighted+prior*3)/(weightTotal+3);
+  };
+  const homeAttack=average(homeHistory,h,"home","for",context.hAvg);
+  const homeDefense=average(homeHistory,h,"home","against",context.aAvg);
+  const awayAttack=average(awayHistory,a,"away","for",context.aAvg);
+  const awayDefense=average(awayHistory,a,"away","against",context.hAvg);
+  const lambdaHome=clamp(Math.sqrt(Math.max(.05,homeAttack*awayDefense)),.2,3.8);
+  const lambdaAway=clamp(Math.sqrt(Math.max(.05,awayAttack*homeDefense)),.2,3.5);
+  const ph=poisson(lambdaHome),pa=poisson(lambdaAway);
+  const poissonProb={home:0,draw:0,away:0};
+  ph.forEach((x,i)=>pa.forEach((y,j)=>{if(i>j)poissonProb.home+=x*y;else if(i===j)poissonProb.draw+=x*y;else poissonProb.away+=x*y}));
+  const hr=context.ratings.has(h)?context.ratings.get(h):1500;
+  const ar=context.ratings.has(a)?context.ratings.get(a):1500;
+  const noDrawHome=1/(1+Math.pow(10,(ar-hr-55)/400));
+  const eloDraw=clamp(context.drawRate*Math.exp(-Math.abs(hr-ar)/900),.12,.35);
+  const eloProb={home:noDrawHome*(1-eloDraw),draw:eloDraw,away:(1-noDrawHome)*(1-eloDraw)};
+  const blended={home:.65*poissonProb.home+.35*eloProb.home,draw:.65*poissonProb.draw+.35*eloProb.draw,away:.65*poissonProb.away+.35*eloProb.away};
+  const best=outcome(blended)[0],second=outcome(blended)[1];
+  const poissonBest=outcome(poissonProb)[0].label,eloBest=outcome(eloProb)[0].label;
+  const homeGames=context.played.get(h)||0,awayGames=context.played.get(a)||0;
+  const agrees=poissonBest===eloBest;
+  const margin=best.prob-second.prob;
+  const eligible=homeGames>=5&&awayGames>=5&&agrees&&best.prob>=.60&&margin>=.08;
+  const team=best.label==="Home win"?match.homeTeam.name:best.label==="Away win"?match.awayTeam.name:"Draw";
+  return{label:best.label,team,pct:Math.round(best.prob*100),margin:Math.round(margin*100),eligible,agrees,homeGames,awayGames,goals:lambdaHome.toFixed(2)+"–"+lambdaAway.toFixed(2)};
+}
 let snapshot;
-function paint(){if(!snapshot)return;const now=new Date(),day=localDay(now),range=document.getElementById('rangeFilter').value,comp=document.getElementById('competitionFilter').value;let ms=snapshot.matches||[];if(comp!=='all')ms=ms.filter(m=>m.competition.code===comp);if(range==='today')ms=ms.filter(m=>localDay(new Date(m.utcDate))===day);else if(range==='week'){const end=new Date();end.setDate(end.getDate()+7);ms=ms.filter(m=>new Date(m.utcDate)>=new Date(new Date().setHours(0,0,0,0))&&new Date(m.utcDate)<end)}ms.sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));const hist=snapshot.matches.filter(m=>m.status==='FINISHED').sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));document.getElementById('count').textContent=`${ms.length} matches`;document.getElementById('matchList').innerHTML=ms.length?ms.map(m=>{const played=m.status==='FINISHED',inPlay=['IN_PLAY','PAUSED'].includes(m.status),p=played?null:estimate(m,hist);const score=played?`${m.score.fullTime.home} – ${m.score.fullTime.away}`:inPlay?'LIVE':fmtTime(m.utcDate);return `<div class="match"><div class="team">${m.homeTeam.shortName||m.homeTeam.name}<br><span class="subtle">${m.competition.name}</span></div><div class="score"><strong>${score}</strong>${fmtDate(m.utcDate,{day:'numeric',month:'short'})}</div><div class="team right">${m.awayTeam.shortName||m.awayTeam.name}</div><div class="pick">${p?`<small>${p.goals} expected goals</small><b class="green">${p.label} ${p.pct}%</b>`:`<small>Match status</small><b>${played?'Full time':inPlay?'In progress':m.status}</b>`}</div></div>`}).join(''):'<div class="empty"><strong>No matches in this selection</strong><p>Try another date range or competition.</p></div>';const next=(snapshot.matches||[]).filter(m=>new Date(m.utcDate)>=now&&m.status!=='FINISHED').sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate))[0];document.getElementById('nextTitle').textContent=next?`${next.homeTeam.shortName||next.homeTeam.name} vs ${next.awayTeam.shortName||next.awayTeam.name}`:'No upcoming fixture found';document.getElementById('nextMeta').textContent=next?`${next.competition.name} · ${fmtDate(next.utcDate,{weekday:'long',day:'numeric',month:'long'})} · ${fmtTime(next.utcDate)}`:'Check back after the next refresh.'}
-function render(data){snapshot=data;const comps=[...new Map(data.matches.map(m=>[m.competition.code,m.competition])).values()].sort((a,b)=>a.name.localeCompare(b.name));const select=document.getElementById('competitionFilter');select.innerHTML='<option value="all">All competitions</option>'+comps.map(c=>`<option value="${c.code}">${c.name}</option>`).join('');const now=new Date();document.getElementById('todayDate').textContent=fmtDate(now,{weekday:'short',day:'numeric',month:'short',year:'numeric'});document.getElementById('todayLabel').textContent=fmtDate(now,{weekday:'long'}).toUpperCase()+' · MATCHDAY';document.getElementById('updated').textContent='Updated '+fmtDate(data.updatedAt,{hour:'2-digit',minute:'2-digit'});document.getElementById('intro').textContent=`Browse fixtures and results across ${comps.length} available competitions.`;document.getElementById('compCount').textContent=comps.length;document.getElementById('matchCount').textContent=data.matches.length;document.getElementById('coverage').textContent=data.coverage?`Included: ${data.coverage}.`:'';document.getElementById('rangeFilter').addEventListener('change',paint);select.addEventListener('change',paint);paint()}
-fetch('./data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No current data snapshot');return r.json()}).then(render).catch(()=>{document.getElementById('error').style.display='block';document.getElementById('error').textContent='Automatic data update is not configured yet. Follow SETUP.md to connect a football-data.org API token.';document.getElementById('matchList').innerHTML='<div class="empty"><strong>Waiting for the first data update</strong><p>The schedule and predictions will appear here after setup.</p></div>';document.getElementById('updated').textContent='Setup needed'});
+function paintBestPick(history,cache){
+  const now=new Date(),day=localDay(now);
+  const fixtures=(snapshot.matches||[]).filter(m=>["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now&&localDay(new Date(m.utcDate))===day);
+  const candidates=fixtures.map(m=>({match:m,prediction:estimate(m,cache.get(m.competition.code))})).filter(x=>x.prediction?.eligible).sort((x,y)=>y.prediction.pct-x.prediction.pct||y.prediction.margin-x.prediction.margin||(y.prediction.homeGames+y.prediction.awayGames)-(x.prediction.homeGames+x.prediction.awayGames));
+  const title=document.getElementById("dailyPickTitle"),detail=document.getElementById("dailyPickDetail"),badge=document.getElementById("dailyPickConfidence"),card=document.getElementById("dailyBestPick");
+  if(!candidates.length){
+    card.classList.add("no-bet");title.textContent="NO BET TODAY";badge.textContent=fixtures.length?fixtures.length+" CHECKED":"NO FIXTURES";
+    detail.textContent=fixtures.length?"Checked "+fixtures.length+" supported fixtures. None passed the sample, model-agreement and probability-gap checks.":"No upcoming fixtures were found today in the competitions available in this feed.";
+    return;
+  }
+  const item=candidates[0],m=item.match,p=item.prediction;
+  card.classList.remove("no-bet");title.textContent=p.label+": "+p.team;badge.textContent=p.pct+"% MODEL ESTIMATE";
+  detail.textContent=(m.homeTeam.shortName||m.homeTeam.name)+" vs "+(m.awayTeam.shortName||m.awayTeam.name)+" · "+m.competition.name+" · "+fmtTime(m.utcDate)+" local time. Poisson and Elo agree; "+p.homeGames+" and "+p.awayGames+" prior results.";
+}
+function paint(){
+  if(!snapshot)return;
+  const now=new Date(),day=localDay(now),range=document.getElementById("rangeFilter").value,comp=document.getElementById("competitionFilter").value;
+  const finished=snapshot.matches.filter(m=>m.status==="FINISHED"&&Number.isFinite(m.score?.fullTime?.home)&&Number.isFinite(m.score?.fullTime?.away)).sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
+  let ms=snapshot.matches||[];
+  if(comp!=="all")ms=ms.filter(m=>m.competition.code===comp);
+  if(range==="today")ms=ms.filter(m=>localDay(new Date(m.utcDate))===day);
+  else if(range==="week"){const end=new Date();end.setDate(end.getDate()+7);ms=ms.filter(m=>new Date(m.utcDate)>=new Date(new Date().setHours(0,0,0,0))&&new Date(m.utcDate)<end)}
+  ms.sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
+  const allToday=(snapshot.matches||[]).filter(m=>["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now&&localDay(new Date(m.utcDate))===day);
+  const codes=[...new Set([...ms,...allToday].map(m=>m.competition.code))],cache=new Map();
+  for(const code of codes){const fixture=[...ms,...allToday].find(m=>m.competition.code===code);cache.set(code,buildContext(fixture,finished))}
+  paintBestPick(finished,cache);
+  document.getElementById("count").textContent=ms.length+" matches";
+  document.getElementById("matchList").innerHTML=ms.length?ms.map(m=>{
+    const played=m.status==="FINISHED",inPlay=["IN_PLAY","PAUSED"].includes(m.status),p=played?null:estimate(m,cache.get(m.competition.code));
+    const score=played?m.score.fullTime.home+" – "+m.score.fullTime.away:inPlay?"LIVE":fmtTime(m.utcDate);
+    let prediction;
+    if(played)prediction="<small>Match status</small><b>Full time</b>";
+    else if(inPlay)prediction="<small>Match status</small><b>In progress</b>";
+    else if(!p)prediction="<small>Model status</small><b>Insufficient same-competition history</b>";
+    else prediction="<small>"+p.goals+" expected goals · "+(p.eligible?"model criteria met":"not a qualified pick")+"</small><b class='"+(p.eligible?"green":"")+"'>"+p.label+": "+p.team+" "+p.pct+"%</b>";
+    return'<div class="match"><div class="team">'+(m.homeTeam.shortName||m.homeTeam.name)+'<br><span class="subtle">'+m.competition.name+'</span></div><div class="score"><strong>'+score+'</strong>'+fmtDate(m.utcDate,{day:"numeric",month:"short"})+'</div><div class="team right">'+(m.awayTeam.shortName||m.awayTeam.name)+'</div><div class="pick">'+prediction+'</div></div>';
+  }).join(""):'<div class="empty"><strong>No matches in this selection</strong><p>Try another date range or competition.</p></div>';
+  const next=(snapshot.matches||[]).filter(m=>new Date(m.utcDate)>=now&&m.status!=="FINISHED").sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate))[0];
+  document.getElementById("nextTitle").textContent=next?(next.homeTeam.shortName||next.homeTeam.name)+" vs "+(next.awayTeam.shortName||next.awayTeam.name):"No upcoming fixture found";
+  document.getElementById("nextMeta").textContent=next?next.competition.name+" · "+fmtDate(next.utcDate,{weekday:"long",day:"numeric",month:"long"})+" · "+fmtTime(next.utcDate):"Check back after the next refresh.";
+}
+function render(data){
+  snapshot=data;
+  const comps=[...new Map(data.matches.map(m=>[m.competition.code,m.competition])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+  const select=document.getElementById("competitionFilter");
+  select.innerHTML='<option value="all">All competitions</option>'+comps.map(c=>'<option value="'+c.code+'">'+c.name+'</option>').join("");
+  const now=new Date();
+  document.getElementById("todayDate").textContent=fmtDate(now,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  document.getElementById("todayLabel").textContent=fmtDate(now,{weekday:"long"}).toUpperCase()+" · MATCHDAY";
+  document.getElementById("updated").textContent="Updated "+fmtDate(data.updatedAt,{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("intro").textContent="Browse fixtures and results across "+comps.length+" available competitions.";
+  document.getElementById("compCount").textContent=comps.length;
+  document.getElementById("matchCount").textContent=data.matches.length;
+  document.getElementById("coverage").textContent=data.coverage?"Included: "+data.coverage+".":"";
+  document.getElementById("rangeFilter").addEventListener("change",paint);
+  select.addEventListener("change",paint);
+  paint();
+}
+fetch("./data.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No current data snapshot");return r.json()}).then(render).catch(()=>{
+  document.getElementById("error").style.display="block";
+  document.getElementById("error").textContent="Automatic data update is not configured yet. Follow SETUP.md to connect a football-data.org API token.";
+  document.getElementById("matchList").innerHTML='<div class="empty"><strong>Waiting for the first data update</strong><p>The schedule and model estimates will appear here after setup.</p></div>';
+  document.getElementById("dailyPickTitle").textContent="Model unavailable";
+  document.getElementById("dailyPickDetail").textContent="The daily model needs a current football-data snapshot.";
+  document.getElementById("dailyPickConfidence").textContent="SETUP NEEDED";
+  document.getElementById("updated").textContent="Setup needed";
+});
 </script></body></html>
