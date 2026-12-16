@@ -106,7 +106,10 @@ function paint(){
   ms.sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
   const allToday=(snapshot.matches||[]).filter(m=>["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now&&localDay(new Date(m.utcDate))===day);
   const codes=[...new Set([...ms,...allToday].map(m=>m.competition.code))],cache=new Map();
-  for(const code of codes){const fixture=[...ms,...allToday].find(m=>m.competition.code===code);cache.set(code,buildContext(fixture,finished))}
+  for(const code of codes){
+    const fixture=[...allToday,...ms].find(m=>m.competition.code===code&&["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now);
+    cache.set(code,fixture?buildContext(fixture,finished):null);
+  }
   paintBestPick(finished,cache);
   document.getElementById("count").textContent=ms.length+" matches";
   document.getElementById("matchList").innerHTML=ms.length?ms.map(m=>{
