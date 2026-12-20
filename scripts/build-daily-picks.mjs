@@ -7,6 +7,9 @@ const day = new Intl.DateTimeFormat('en-CA', {
 
 let existing = null;
 try { existing = JSON.parse(await readFile('site/pick-of-day.json', 'utf8')); } catch {}
+if (!existing) {
+  try { existing = JSON.parse(await readFile(`site/pick-history/${day}.json`, 'utf8')); } catch {}
+}
 const preserveExisting = existing?.day === day && process.env.FORCE_DAILY_PICK !== 'true';
 if (preserveExisting) console.log(`Pick of the Day for ${day} already exists; preserving the published daily selection.`);
 
