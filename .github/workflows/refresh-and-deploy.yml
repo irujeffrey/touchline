@@ -6,9 +6,13 @@ on:
     - cron: '17 */6 * * *'
   push:
     branches: [main]
+    paths:
+      - 'site/index.html'
+      - 'scripts/**'
+      - '.github/workflows/**'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -37,6 +41,16 @@ jobs:
 
       - name: Build shared Pick of the Day snapshot (Nigeria time)
         run: node scripts/build-daily-picks.mjs
+
+      - name: Persist immutable daily pick archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/pick-history
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Touchline daily picks [skip ci]"
+            git push
+          fi
 
       - uses: actions/configure-pages@v5
 
