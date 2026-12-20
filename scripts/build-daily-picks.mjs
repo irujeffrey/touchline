@@ -111,7 +111,7 @@ function shiftDay(value,offset){
   return date.toISOString().slice(0,10);
 }
 function grade(pick){
-  const match=(data.matches||[]).find(m=>String(m.id)===String(pick.matchId));
+  const match=(data.matches||[]).find(m=>pick.matchId!=null?String(m.id)===String(pick.matchId):((m.homeTeam.shortName||m.homeTeam.name)===pick.home&&(m.awayTeam.shortName||m.awayTeam.name)===pick.away&&m.utcDate===pick.kickoff));
   if(!match||match.status!=='FINISHED'||!Number.isFinite(match.score?.fullTime?.home)||!Number.isFinite(match.score?.fullTime?.away))
     return {status:'PENDING',score:match&&Number.isFinite(match.score?.fullTime?.home)?`${match.score.fullTime.home}–${match.score.fullTime.away}`:null};
   const h=match.score.fullTime.home,a=match.score.fullTime.away;
@@ -127,7 +127,7 @@ for(let offset=7;offset>=0;offset--){
   history.push({
     day:historyDay,generatedAt:archived.generatedAt,fixturesChecked:archived.fixturesChecked||0,
     picks:(archived.picks||[]).map(p=>({...p,...grade(p)})),
-    bestPick:archived.bestPick?{...archived.bestPick,...grade(archived.bestPick)}:null
+    bestPick:(archived.bestPick||archived.picks?.[0])?{...(archived.bestPick||archived.picks[0]),...grade(archived.bestPick||archived.picks[0])}:null
   });
 }
 await writeFile('site/pick-history.json',JSON.stringify({updatedAt:new Date().toISOString(),days:history},null,2)+'\n');
