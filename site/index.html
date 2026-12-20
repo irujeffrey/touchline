@@ -120,7 +120,8 @@ function paint(){
     const fixture=[...allToday,...ms].find(m=>m.competition.code===code&&["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now);
     cache.set(code,fixture?buildContext(fixture,finished):null);
   }
-  paintPickOfDay();\n  paintBestPick(finished,cache);
+  paintPickOfDay();
+  paintBestPick(finished,cache);
   document.getElementById("count").textContent=ms.length+" matches";
   document.getElementById("matchList").innerHTML=ms.length?ms.map(m=>{
     const played=m.status==="FINISHED",inPlay=["IN_PLAY","PAUSED"].includes(m.status),p=played?null:estimate(m,cache.get(m.competition.code));
