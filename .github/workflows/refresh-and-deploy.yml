@@ -35,6 +35,9 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: node scripts/update.mjs
 
+      - name: Build shared Pick of the Day snapshot (Nigeria time)
+        run: node scripts/build-daily-picks.mjs
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
