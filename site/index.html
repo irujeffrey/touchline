@@ -10,6 +10,10 @@
   <div><div class="eyebrow">PICK OF THE DAY · TOUCHLINE</div><h2 id="dailyPickTitle">Checking today's fixtures…</h2><p id="dailyPickDetail">Comparing recent results and the match goal model.</p></div>
   <div class="daily-pill" id="dailyPickConfidence">—</div>
 </section>
+<section class="daily no-bet" id="bestPick" aria-live="polite">
+  <div><div class="eyebrow">BEST PICK · LIVE MODEL LEADER</div><h2 id="bestPickTitle">Checking today's fixtures…</h2><p id="bestPickDetail">Finding the single strongest current model selection. This can update as fixtures and data change.</p></div>
+  <div class="daily-pill" id="bestPickConfidence">—</div>
+</section>
 <div class="grid"><section class="card" id="matches"><div class="sectionhead"><h2>Fixtures & results</h2><span class="count" id="count">Loading…</span></div><div id="error" class="error"></div><div class="controls"><select id="competitionFilter" aria-label="Filter by competition"><option value="all">All competitions</option></select><select id="rangeFilter" aria-label="Filter by date"><option value="today">Today</option><option value="week">Next 7 days</option><option value="all" selected>All matches in feed</option></select></div><div class="results" id="matchList"><div class="empty">Loading matches…</div></div><p class="disclaimer">Predictions are estimates from recent match scores, not betting advice. Scores and fixtures supplied by football-data.org; free plan scores may be delayed. Times are shown in your browser’s local timezone.</p></section>
 <aside class="sidecol"><div class="hero"><div class="eyebrow" style="color:#a8d874">NEXT FIXTURE</div><h3 id="nextTitle">Checking schedule…</h3><p id="nextMeta">The schedule refreshes automatically.</p><a class="cta" href="https://www.football-data.org/coverage" target="_blank" rel="noreferrer">View data coverage&nbsp; →</a></div><div class="card insight" id="model"><div class="sectionhead"><h2>Model notes</h2><span class="tag">FORM + ELO</span></div><p>Match estimates blend a recent-form Poisson goal model with a competition-specific Elo rating. A daily pick is shown only when both models agree, each team has at least five completed matches, the top estimate is at least 60%, and it leads the next outcome by at least 8 percentage points. No odds are available, so the model cannot assess bookmaker value. Estimates are not calibrated and are not guarantees.</p><div style="margin-top:14px"><div class="row"><strong>Competitions in feed</strong><span class="kick" id="compCount">—</span></div><div class="row"><strong>Matches in snapshot</strong><span class="kick" id="matchCount">—</span></div></div></div></aside></div><p class="disclaimer">Data: <a class="source" href="https://www.football-data.org/" target="_blank" rel="noreferrer">football-data.org</a>. The free tier covers 12 selected competitions, not every football league worldwide. <span id="coverage"></span></p></main></div>
 <script>
@@ -84,33 +88,27 @@ let snapshot;
 function nigeriaDay(date=new Date()){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
 }
-function paintBestPick(history,cache){
+function paintPickOfDay(history,cache){
   const now=new Date(),day=nigeriaDay(now),key="touchline-pick-of-day-"+day;
   const title=document.getElementById("dailyPickTitle"),detail=document.getElementById("dailyPickDetail"),badge=document.getElementById("dailyPickConfidence"),card=document.getElementById("dailyBestPick");
-  let locked=null;
-  try{locked=JSON.parse(localStorage.getItem(key)||"null")}catch{}
+  let locked=null;try{locked=JSON.parse(localStorage.getItem(key)||"null")}catch{}
   if(!locked){
     const fixtures=(snapshot.matches||[]).filter(m=>["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now&&nigeriaDay(new Date(m.utcDate))===day);
-    const candidates=fixtures.map(m=>({match:m,prediction:estimate(m,cache.get(m.competition.code))})).filter(x=>x.prediction?.eligible).sort((x,y)=>y.prediction.pct-x.prediction.pct||y.prediction.margin-x.prediction.margin||(y.prediction.homeGames+y.prediction.awayGames)-(x.prediction.homeGames+x.prediction.awayGames));
-    if(candidates.length){
-      const item=candidates[0],m=item.match,p=item.prediction;
-      locked={hasPick:true,home:m.homeTeam.shortName||m.homeTeam.name,away:m.awayTeam.shortName||m.awayTeam.name,competition:m.competition.name,kickoff:m.utcDate,label:p.label,team:p.team,pct:p.pct,homeGames:p.homeGames,awayGames:p.awayGames};
-    }else{
-      locked={hasPick:false,checked:fixtures.length};
-    }
+    const candidates=fixtures.map(m=>({match:m,prediction:estimate(m,cache.get(m.competition.code))})).filter(x=>x.prediction?.eligible).sort((x,y)=>y.prediction.pct-x.prediction.pct||y.prediction.margin-x.prediction.margin);
+    locked={hasPicks:candidates.length>0,checked:fixtures.length,picks:candidates.map(({match:m,prediction:p})=>({home:m.homeTeam.shortName||m.homeTeam.name,away:m.awayTeam.shortName||m.awayTeam.name,competition:m.competition.name,kickoff:m.utcDate,label:p.label,team:p.team,pct:p.pct}))};
     try{localStorage.setItem(key,JSON.stringify(locked))}catch{}
   }
-  const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
-  const resetLabel=new Intl.DateTimeFormat("en-NG",{timeZone:"Africa/Lagos",hour:"2-digit",minute:"2-digit"}).format(tomorrow);
-  if(!locked.hasPick){
-    card.classList.add("no-bet");title.textContent="NO APPROVED PICK";
-    badge.textContent=locked.checked?locked.checked+" CHECKED":"NO FIXTURES";
-    detail.textContent="No fixture passed the model's qualification checks when today's selection was made. This status remains for the day; the selection resets at Nigeria midnight.";
-    return;
-  }
-  card.classList.remove("no-bet");title.textContent=locked.label+": "+locked.team;
-  badge.textContent=locked.pct+"% MODEL ESTIMATE · LOCKED";
-  detail.textContent=locked.home+" vs "+locked.away+" · "+locked.competition+" · "+fmtTime(locked.kickoff)+" Nigeria time. This Pick of the Day is held until 11:59 PM WAT and will not change on refresh. Model estimates are not guarantees.";
+  if(!locked.hasPicks||!locked.picks?.length){card.classList.add("no-bet");title.textContent="NO APPROVED PICKS";badge.textContent=locked.checked?locked.checked+" CHECKED":"NO FIXTURES";detail.textContent="No fixture met the Pick of the Day criteria when this browser first checked today's Nigeria-date fixtures. The daily list resets at midnight WAT.";return}
+  card.classList.remove("no-bet");title.textContent=locked.picks.length+" QUALIFIED PICK"+(locked.picks.length===1?"":"S")+" OF THE DAY";badge.textContent=locked.picks.length+" PICKS · LOCKED";
+  detail.textContent=locked.picks.map(p=>p.label+": "+p.team+" ("+p.pct+"%) — "+p.home+" vs "+p.away+", "+p.competition+", "+fmtTime(p.kickoff)).join("  |  ")+"  ·  This list stays fixed in this browser until 11:59 PM WAT. Estimates are not guarantees.";
+}
+function paintBestPick(history,cache){
+  const now=new Date(),title=document.getElementById("bestPickTitle"),detail=document.getElementById("bestPickDetail"),badge=document.getElementById("bestPickConfidence"),card=document.getElementById("bestPick");
+  const fixtures=(snapshot.matches||[]).filter(m=>["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now&&nigeriaDay(new Date(m.utcDate))===nigeriaDay(now));
+  const candidates=fixtures.map(m=>({match:m,prediction:estimate(m,cache.get(m.competition.code))})).filter(x=>x.prediction?.eligible).sort((x,y)=>y.prediction.pct-x.prediction.pct||y.prediction.margin-x.prediction.margin||(y.prediction.homeGames+y.prediction.awayGames)-(x.prediction.homeGames+x.prediction.awayGames));
+  if(!candidates.length){card.classList.add("no-bet");title.textContent="NO QUALIFIED BEST PICK";badge.textContent=fixtures.length+" FIXTURES CHECKED";detail.textContent="No current fixture passes the model's Best Pick threshold. This is evaluated from the latest available data and may change.";return}
+  const {match:m,prediction:p}=candidates[0];card.classList.remove("no-bet");title.textContent=p.label+": "+p.team;badge.textContent=p.pct+"% MODEL ESTIMATE";
+  detail.textContent=(m.homeTeam.shortName||m.homeTeam.name)+" vs "+(m.awayTeam.shortName||m.awayTeam.name)+" · "+m.competition.name+" · "+fmtTime(m.utcDate)+" Nigeria time. Best Pick is the single strongest qualifying current selection and can change when the data changes.";
 }
 function paint(){
   if(!snapshot)return;
@@ -127,7 +125,7 @@ function paint(){
     const fixture=[...allToday,...ms].find(m=>m.competition.code===code&&["SCHEDULED","TIMED"].includes(m.status)&&new Date(m.utcDate)>now);
     cache.set(code,fixture?buildContext(fixture,finished):null);
   }
-  paintBestPick(finished,cache);
+  paintPickOfDay(finished,cache);\n  paintBestPick(finished,cache);
   document.getElementById("count").textContent=ms.length+" matches";
   document.getElementById("matchList").innerHTML=ms.length?ms.map(m=>{
     const played=m.status==="FINISHED",inPlay=["IN_PLAY","PAUSED"].includes(m.status),p=played?null:estimate(m,cache.get(m.competition.code));
