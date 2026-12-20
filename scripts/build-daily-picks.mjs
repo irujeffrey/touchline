@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
 const data = JSON.parse(await readFile('site/data.json', 'utf8'));
 const day = new Intl.DateTimeFormat('en-CA', {
@@ -7,10 +7,8 @@ const day = new Intl.DateTimeFormat('en-CA', {
 
 let existing = null;
 try { existing = JSON.parse(await readFile('site/pick-of-day.json', 'utf8')); } catch {}
-if (existing?.day === day && process.env.FORCE_DAILY_PICK !== 'true') {
-  console.log(`Pick of the Day for ${day} already exists; preserving the published daily selection.`);
-  process.exit(0);
-}
+const preserveExisting = existing?.day === day && process.env.FORCE_DAILY_PICK !== 'true';
+if (preserveExisting) console.log(`Pick of the Day for ${day} already exists; preserving the published daily selection.`);
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 function poisson(lambda) {
@@ -94,9 +92,43 @@ const picks=fixtures.map(match=>({match,prediction:estimate(match,contexts.get(m
   .filter(x=>x.prediction?.eligible)
   .sort((a,b)=>b.prediction.pct-a.prediction.pct||b.prediction.margin-a.prediction.margin)
   .map(({match:m,prediction:p})=>({
+    matchId:m.id,homeId:m.homeTeam.id,awayId:m.awayTeam.id,
     home:m.homeTeam.shortName||m.homeTeam.name,away:m.awayTeam.shortName||m.awayTeam.name,
     competition:m.competition.name,kickoff:m.utcDate,label:p.label,team:p.team,pct:p.pct
   }));
-const output={day,generatedAt:new Date().toISOString(),dataUpdatedAt:data.updatedAt,fixturesChecked:fixtures.length,picks};
+const calculated={day,generatedAt:new Date().toISOString(),dataUpdatedAt:data.updatedAt,fixturesChecked:fixtures.length,picks,bestPick:picks[0]||null};
+const output=preserveExisting?existing:calculated;
 await writeFile('site/pick-of-day.json',JSON.stringify(output,null,2)+'\n');
-console.log(`Generated shared Pick of the Day for ${day}: ${picks.length} picks from ${fixtures.length} fixtures`);
+
+const historyDir='site/pick-history';
+await mkdir(historyDir,{recursive:true});
+const archivePath=`${historyDir}/${day}.json`;
+try { await readFile(archivePath,'utf8'); }
+catch { await writeFile(archivePath,JSON.stringify(output,null,2)+'\n'); }
+
+function shiftDay(value,offset){
+  const date=new Date(value+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+offset);
+  return date.toISOString().slice(0,10);
+}
+function grade(pick){
+  const match=(data.matches||[]).find(m=>String(m.id)===String(pick.matchId));
+  if(!match||match.status!=='FINISHED'||!Number.isFinite(match.score?.fullTime?.home)||!Number.isFinite(match.score?.fullTime?.away))
+    return {status:'PENDING',score:match&&Number.isFinite(match.score?.fullTime?.home)?`${match.score.fullTime.home}–${match.score.fullTime.away}`:null};
+  const h=match.score.fullTime.home,a=match.score.fullTime.away;
+  const outcome=h>a?'Home win':h===a?'Draw':'Away win';
+  return {status:outcome===pick.label?'WON':'LOST',score:`${h}–${a}`};
+}
+const history=[];
+for(let offset=7;offset>=0;offset--){
+  const historyDay=shiftDay(day,-offset);
+  let archived;
+  try{archived=JSON.parse(await readFile(`${historyDir}/${historyDay}.json`,'utf8'));}
+  catch{continue;}
+  history.push({
+    day:historyDay,generatedAt:archived.generatedAt,fixturesChecked:archived.fixturesChecked||0,
+    picks:(archived.picks||[]).map(p=>({...p,...grade(p)})),
+    bestPick:archived.bestPick?{...archived.bestPick,...grade(archived.bestPick)}:null
+  });
+}
+await writeFile('site/pick-history.json',JSON.stringify({updatedAt:new Date().toISOString(),days:history},null,2)+'\n');
+console.log(`Generated shared Pick history for ${history.length} archived days; current Pick of the Day: ${output.picks?.length||0} picks.`);
