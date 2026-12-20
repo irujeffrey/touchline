@@ -98,5 +98,5 @@ const picks=fixtures.map(match=>({match,prediction:estimate(match,contexts.get(m
     competition:m.competition.name,kickoff:m.utcDate,label:p.label,team:p.team,pct:p.pct
   }));
 const output={day,generatedAt:new Date().toISOString(),dataUpdatedAt:data.updatedAt,fixturesChecked:fixtures.length,picks};
-await writeFile('site/pick-of-day.json',JSON.stringify(output,null,2)+'\\n');
+await writeFile('site/pick-of-day.json',JSON.stringify(output,null,2)+'\n');
 console.log(`Generated shared Pick of the Day for ${day}: ${picks.length} picks from ${fixtures.length} fixtures`);
