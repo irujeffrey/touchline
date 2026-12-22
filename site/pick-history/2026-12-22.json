@@ -1,0 +1,32 @@
+{
+  "day": "2026-12-22",
+  "generatedAt": "2026-12-22T00:47:53.426Z",
+  "dataUpdatedAt": "2026-12-22T00:47:53.172Z",
+  "fixturesChecked": 2,
+  "picks": [
+    {
+      "matchId": 567385,
+      "homeId": 498,
+      "awayId": 582,
+      "home": "Sporting CP",
+      "away": "Estoril Praia",
+      "competition": "Primeira Liga",
+      "kickoff": "2026-12-22T20:45:00Z",
+      "label": "Home win",
+      "team": "Sporting Clube de Portugal",
+      "pct": 63
+    }
+  ],
+  "bestPick": {
+    "matchId": 567385,
+    "homeId": 498,
+    "awayId": 582,
+    "home": "Sporting CP",
+    "away": "Estoril Praia",
+    "competition": "Primeira Liga",
+    "kickoff": "2026-12-22T20:45:00Z",
+    "label": "Home win",
+    "team": "Sporting Clube de Portugal",
+    "pct": 63
+  }
+}
