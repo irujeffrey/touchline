@@ -1,0 +1,32 @@
+{
+  "day": "2026-12-26",
+  "generatedAt": "2026-12-26T06:11:02.197Z",
+  "dataUpdatedAt": "2026-12-26T06:11:01.998Z",
+  "fixturesChecked": 19,
+  "picks": [
+    {
+      "matchId": 562031,
+      "homeId": 69,
+      "awayId": 387,
+      "home": "QPR",
+      "away": "Bristol City",
+      "competition": "Championship",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "label": "Home win",
+      "team": "Queens Park Rangers FC",
+      "pct": 61
+    }
+  ],
+  "bestPick": {
+    "matchId": 562031,
+    "homeId": 69,
+    "awayId": 387,
+    "home": "QPR",
+    "away": "Bristol City",
+    "competition": "Championship",
+    "kickoff": "2026-12-26T15:00:00Z",
+    "label": "Home win",
+    "team": "Queens Park Rangers FC",
+    "pct": 61
+  }
+}
