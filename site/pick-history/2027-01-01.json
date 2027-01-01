@@ -1,0 +1,44 @@
+{
+  "day": "2027-01-01",
+  "generatedAt": "2027-01-01T07:12:11.433Z",
+  "dataUpdatedAt": "2027-01-01T07:12:11.173Z",
+  "fixturesChecked": 13,
+  "picks": [
+    {
+      "matchId": 562060,
+      "homeId": 387,
+      "awayId": 563,
+      "home": "Bristol City",
+      "away": "West Ham",
+      "competition": "Championship",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "label": "Away win",
+      "team": "West Ham United FC",
+      "pct": 63
+    },
+    {
+      "matchId": 560724,
+      "homeId": 341,
+      "awayId": 62,
+      "home": "Leeds United",
+      "away": "Everton",
+      "competition": "Premier League",
+      "kickoff": "2027-01-01T20:00:00Z",
+      "label": "Home win",
+      "team": "Leeds United FC",
+      "pct": 62
+    }
+  ],
+  "bestPick": {
+    "matchId": 562060,
+    "homeId": 387,
+    "awayId": 563,
+    "home": "Bristol City",
+    "away": "West Ham",
+    "competition": "Championship",
+    "kickoff": "2027-01-01T15:00:00Z",
+    "label": "Away win",
+    "team": "West Ham United FC",
+    "pct": 63
+  }
+}
