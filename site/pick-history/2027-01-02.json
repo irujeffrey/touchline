@@ -1,0 +1,44 @@
+{
+  "day": "2027-01-02",
+  "generatedAt": "2027-01-02T06:43:41.089Z",
+  "dataUpdatedAt": "2027-01-02T06:43:40.692Z",
+  "fixturesChecked": 22,
+  "picks": [
+    {
+      "matchId": 560725,
+      "homeId": 57,
+      "awayId": 349,
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "competition": "Premier League",
+      "kickoff": "2027-01-02T15:00:00Z",
+      "label": "Home win",
+      "team": "Arsenal FC",
+      "pct": 68
+    },
+    {
+      "matchId": 560730,
+      "homeId": 397,
+      "awayId": 66,
+      "home": "Brighton Hove",
+      "away": "Man United",
+      "competition": "Premier League",
+      "kickoff": "2027-01-02T12:30:00Z",
+      "label": "Home win",
+      "team": "Brighton & Hove Albion FC",
+      "pct": 62
+    }
+  ],
+  "bestPick": {
+    "matchId": 560725,
+    "homeId": 57,
+    "awayId": 349,
+    "home": "Arsenal",
+    "away": "Ipswich Town",
+    "competition": "Premier League",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "label": "Home win",
+    "team": "Arsenal FC",
+    "pct": 68
+  }
+}
